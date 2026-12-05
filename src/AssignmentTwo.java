@@ -77,8 +77,37 @@ System.out.println("Distinct visitors in park: " + park.countDistinctVisitors())
 
 // ===== Part 7: Backing up and restoring the park =====
 park.backupToFile("park_backup.txt");
-park.restoreFromFile("park_backup.txt");
-park.restoreFromFile("missing_file.txt");
+
+ThemePark restored = new ThemePark();
+restored.restoreFromFile("park_backup.txt");
+
+System.out.println("--- Comparison after restore ---");
+for (Attraction a : park.getAttractionsSnapshot()) {
+    Attraction b = restored.findById(a.getAttractionId());
+    if (b != null) {
+        System.out.println(a.getName() + ": waiting " + a.getWaitingLineSize()
+                + " / restored " + b.getWaitingLineSize()
+                + ", history " + a.historyCount()
+                + " / restored " + b.historyCount());
+    }
+}
+
+restored.restoreFromFile("missing_file.txt");
+
+restored.restoreFromFile("park_backup.txt");
+
+System.out.println("--- Comparison after restore ---");
+for (Attraction a : park.getAttractionsSnapshot()) {
+    Attraction b = restored.findById(a.getAttractionId());
+    if (b != null) {
+        System.out.println(a.getName() + ": waiting " + a.getWaitingLineSize()
+                + " / restored " + b.getWaitingLineSize()
+                + ", history " + a.historyCount()
+                + " / restored " + b.historyCount());
+    }
+}
+
+restored.restoreFromFile("missing_file.txt");
 
 // ===== Part 8: Running the park concurrently =====
 park.runAllAttractionsConcurrently(2);

@@ -10,3 +10,7 @@ reformat.ps1
 # IDE / OS files
 .vscode/
 *.class
+
+# Generated backup data and local notes
+park_backup.txt
+NOTES-Part1.md
