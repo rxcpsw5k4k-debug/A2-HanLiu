@@ -1,0 +1,12 @@
+# Compiled output
+out/
+
+# Local backup before formatting
+src_backup_before_format/
+
+# Temporary helper script
+reformat.ps1
+
+# IDE / OS files
+.vscode/
+*.class
